@@ -29,3 +29,5 @@ WHERE TRY_CAST(ClaimNb AS INT) > 0;
 -- 2. A has 103937, B 75489, C 191880, D 137167, F 17954. Are C has the most policeis with 191,880, while area F has the least with 17,954.
 -- 3. Exposure (0.002, 2.01), Age (18, 100), Vehicle Age (0, 100), Bonus Malus (50, 230)
 -- 4. There are 34,060 policies with at least one claim. 
+-- Does anything look impossible? Yes, the max vehicle age is 100 which simply cannot be. 
+-- As well as the max driver age being 100, however this is plasuible but very unlikely and should be taken into consideration.
