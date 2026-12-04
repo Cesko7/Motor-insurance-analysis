@@ -25,9 +25,17 @@ FROM stg.freMTPL2freq;
 SELECT COUNT(*) AS policies_with_claims FROM stg.freMTPL2freq
 WHERE TRY_CAST(ClaimNb AS INT) > 0;
 
+-- Does anything look impossible?
+
 -- 1. Shows a peek of what the majority of the dataset looks like so anyone viewing can understand what to expect.
 -- 2. A has 103937, B 75489, C 191880, D 137167, F 17954. Are C has the most policeis with 191,880, while area F has the least with 17,954.
 -- 3. Exposure (0.002, 2.01), Age (18, 100), Vehicle Age (0, 100), Bonus Malus (50, 230)
 -- 4. There are 34,060 policies with at least one claim. 
--- Does anything look impossible? Yes, the max vehicle age is 100 which simply cannot be. 
+-- 5. Does anything look impossible? Yes, the max vehicle age is 100 which simply cannot be. 
 -- As well as the max driver age being 100, however this is plasuible but very unlikely and should be taken into consideration.
+
+-- Findings
+-- 1. Exposure max is 2.01 (should be <= 1) -> cap at 1 in Transform.
+-- 2. VehAge max is 100 -> flag or cap in Transform
+-- 3. Region has a trailing hidden character -> trim in Transform
+-- 4. 34060 policies have ClaimNb > 0, but only 26639 claim rows exist -> investigate with JOIN
