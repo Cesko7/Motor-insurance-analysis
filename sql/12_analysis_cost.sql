@@ -101,7 +101,7 @@ SELECT region_name,
 FROM region_cost
 ORDER BY total_cost DESC;
 
--- Q8. We are answering the 80/20 question of how many regions make up 80% of costs. The answer to that is about 7. 
+-- Q8. We are answering the 80/20 question of how many regions make up 80% of costs. The answer to that is about 7.
 -- With Centre being about 25% alone. However, Centre could just be really big so we have to include region size as well. 
 
 -- Q9: Does each region cost more or less than its size suggests?
