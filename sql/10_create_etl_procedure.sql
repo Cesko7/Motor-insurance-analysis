@@ -151,6 +151,20 @@ BEGIN
             ON p.policy_id = c.policy_id;
         SET @rows = @@ROWCOUNT;
         INSERT INTO dwh.etl_log (step_name, status, rows_loaded) VALUES ('fact_policy', 'OK', @rows);
+CREATE INDEX ix_fact_region
+    ON dwh.fact_policy (region_key)
+    INCLUDE (exposure, claim_count, claims_with_amount, total_claim_amount);
+
+CREATE INDEX ix_fact_driver_age
+    ON dwh.fact_policy (driver_age_key)
+    INCLUDE (exposure, claim_count, claims_with_amount, total_claim_amount);
+
+CREATE INDEX ix_fact_bonus_malus
+    ON dwh.fact_policy (bonus_malus_key)
+    INCLUDE (exposure, claim_count, claims_with_amount, total_claim_amount);
+
+CREATE INDEX ix_claim_policy
+    ON cln.claim (policy_id) INCLUDE (claim_amount);
 
         ---------- DATA QUALITY LOG ----------
         TRUNCATE TABLE dwh.dq_log;
