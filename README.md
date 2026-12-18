@@ -34,3 +34,19 @@ Rebuild everything with one command: `EXEC dwh.usp_run_etl;`
 - `docs/requirements.md`: business requirements and user stories
 
 **Tools:** SQL Server, T-SQL, GitHub
+
+## Power BI dashboard
+
+Three pages built on the star schema (`powerbi/MotorInsurance.pbix`):
+
+- **Overview:** claim frequency by driver age and claims history, with a region filter
+- **Risk and Cost:** pure premium raw vs capped, and a regional cost index
+- **Data Quality:** the ETL's data quality log and a check that Power BI results match SQL
+
+![Overview](powerbi/screenshots/overview.png)
+![Risk and Cost](powerbi/screenshots/risk-and-cost.png)
+![Data Quality](powerbi/screenshots/data-quality.png)
+
+Eight DAX measures (frequency, severity, pure premium, cost index and more), reconciled
+against the SQL results. Row-level security roles by region were tested with
+"View as" in Power BI Desktop (not deployed to the Power BI Service).
