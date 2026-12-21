@@ -50,3 +50,17 @@ Three pages built on the star schema (`powerbi/MotorInsurance.pbix`):
 Eight DAX measures (frequency, severity, pure premium, cost index and more), reconciled
 against the SQL results. Row-level security roles by region were tested with
 "View as" in Power BI Desktop (not deployed to the Power BI Service).
+
+## Excel: what-if repricing model
+Built from a 16-segment export (age band × bonus-malus). Inputs are in yellow cells:
+target loss ratio 70%, assumed current premium 250 (an assumption, since the dataset has no premium column),
+credibility threshold 100 claims, and a ±25% cap on rate change.
+
+Each segment gets credibility-weighted pure premium, a technical premium, and a capped proposed premium.
+
+**Finding:** the 25% cap keeps high-risk segments from fully repricing (18-25 Neutral needs +460%),
+while large low-risk segments are cut. Total premium falls 3% and the loss ratio moves from 75% to 77%,
+missing the 70% target. A looser cap or a smaller cut on the big segments would be worth testing.
+
+## Tableau dashboard
+(the link and one-liner from my previous message) ![Dashboard](tableau/tableau-dashboard.png)
