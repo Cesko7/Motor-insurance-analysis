@@ -30,10 +30,14 @@ Rebuild everything with one command: `EXEC dwh.usp_run_etl;`
 
 ## Repo guide
 
-- `sql/`: numbered scripts, run in order (01 to 13)
+## Repo guide
+- `sql/`: numbered scripts, run in order (01 to 16)
+- `powerbi/`: Power BI dashboard and screenshots
+- `excel/`: what-if repricing model and screenshots
+- `tableau/`: dashboard screenshot
 - `docs/requirements.md`: business requirements and user stories
 
-**Tools:** SQL Server, T-SQL, GitHub
+**Tools:** SQL Server, T-SQL, GitHub, Power BI (DAX), Excel, Tableau
 
 ## Power BI dashboard
 
@@ -63,4 +67,4 @@ while large low-risk segments are cut. Total premium falls 3% and the loss ratio
 missing the 70% target. A looser cap or a smaller cut on the big segments would be worth testing.
 
 ## Tableau dashboard
-(the link and one-liner from my previous message) ![Dashboard](tableau/tableau-dashboard.png)
+![Dashboard](tableau/tableau-dashboard.png)
